@@ -141,3 +141,13 @@ function renderError(err) {
   reportIdle.innerHTML = `<p style="color:var(--red)">Could not reach the model server.<br><span class="mono" style="font-size:11px;color:var(--text-muted)">${err.message}</span></p>`;
 }
 
+/* ---------- API health check ---------- */
+async function checkApiStatus() {
+  try {
+    const res = await fetch(`${API_URL}/`, { method: "GET" });
+    apiStatusEl.textContent = res.ok ? "online" : "unreachable";
+  } catch {
+    apiStatusEl.textContent = "offline";
+  }
+}
+checkApiStatus();
